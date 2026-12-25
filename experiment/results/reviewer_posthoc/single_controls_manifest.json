@@ -1,0 +1,27 @@
+{
+  "analysis_role": "post_hoc_reviewer_requested",
+  "dataset": "single",
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "controls": [
+    "direct_only",
+    "soft_permuted",
+    "all_privileged_permuted",
+    "pad_audit"
+  ],
+  "locked_outputs_modified": false,
+  "code_sha256": "30b589f25d6f934ba5d11a36932b84cd6ea012203e61092a560cc3c8a34d1ab9",
+  "base_code_sha256": "55515aa10eeaef5b308a9d1537b8031ff85f805618369ea02801d0eb6460f82d",
+  "text_feature_sha256": "0fda7cdb95fadf82e6664c499c0820476c589cc905d055803d3331b209c9405f",
+  "image_feature_sha256": "ed812f0a750c050660005206f9a31250e0148a063a1a9aca51d6aa2013145576"
+}

@@ -1,0 +1,57 @@
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage{amsmath,amssymb,helvet,fix-cm}
+\DeclareMathSizes{8.4}{8.4}{6.4}{5.5}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{txt}{HTML}{39B8E0}
+\definecolor{img}{HTML}{F0AF90}
+\definecolor{sun}{HTML}{F8E8B3}
+\definecolor{mix}{HTML}{9FD0A0}
+\definecolor{sand}{HTML}{E8D0C0}
+\definecolor{mint}{HTML}{C8E7E0}
+\definecolor{ink}{HTML}{1B3040}
+\definecolor{muted}{HTML}{415967}
+\definecolor{rulecol}{HTML}{B6C9CA}
+\definecolor{warm}{HTML}{905617}
+\definecolor{moss}{HTML}{5E8F6A}
+\definecolor{plum}{HTML}{A987C9}
+\definecolor{greenink}{HTML}{2F4F3A}
+\colorlet{tc}{txt!42!ink}
+\colorlet{ic}{img!41!ink}
+\colorlet{mc}{mix!32!ink}
+\newcommand{\reg}{\sffamily\fontsize{8.4}{10}\selectfont}
+\newcommand{\sm}{\sffamily\fontsize{7.9}{9.4}\selectfont}
+\newcommand{\biglabel}{\sffamily\bfseries\fontsize{9.7}{11}\selectfont}
+\newcommand{\boldlab}{\reg\bfseries}
+\tikzset{axisfig/.style={x=1pt,y=-1pt,line cap=round,line join=round,draw=ink,line width=.68pt,every node/.style={align=center,inner sep=0pt,outer sep=0pt,text=ink,font=\reg}},
+arr/.style={-{Stealth[length=4pt,width=3.5pt]},line width=.83pt},
+aux/.style={arr,warm,dash pattern=on 2.5pt off 1.8pt},
+guide/.style={rulecol,line width=.5pt}}
+\newcommand{\heading}[4]{\node[anchor=west,font=\biglabel] at (#1,#2) {#3\hspace{6pt}#4};}
+\newcommand{\barvec}[5]{\begin{scope}[shift={(#1,#2)}]
+\pgfmathsetmacro{\hh}{#3/2}
+\filldraw[fill=#4!58,draw=#5] (-4,-\hh) rectangle (4,\hh);
+\foreach \k in {1,2,3}{\draw[#5,line width=.45pt] (-4,{-\hh+\k*#3/4})--(4,{-\hh+\k*#3/4});}
+\end{scope}}
+\newcommand{\bubble}[2]{\begin{scope}[shift={(#1,#2)}]
+\draw[draw=tc,line width=.93pt,fill=txt!19,rounded corners=1.1pt] (-11,-8)--(11,-8)--(11,6)--(-2,6)--(-7,10)--(-7,6)--(-11,6)--cycle;
+\foreach \yy in {-4,-1,2}{\draw[tc,line width=.85pt](-7,\yy)--(7,\yy);}
+\end{scope}}
+\newcommand{\landscapeicon}[2]{\begin{scope}[shift={(#1,#2)}]
+\draw[ic,line width=.93pt,fill=img!20,rounded corners=1pt](-11,-8)rectangle(11,8);
+\draw[ic,fill=img!78](-11,7)--(-3,-2)--(1,2)--(5,-1)--(11,6)--(11,8)--(-11,8)--cycle;
+\draw[ic,fill=sun](5,-4)circle(2pt);\end{scope}}
+\newcommand{\face}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw[ink,fill=mint!35,line width=.8pt](0,0)circle(7pt);
+\foreach \xx in {-2.3,2.3}{\fill[ink](\xx,-1.9)circle(.78pt);}
+\draw[ink,line width=.9pt](-3,2)..controls(0,{2+#3*3})..(3,2);
+\end{scope}}
+\newcommand{\net}[4]{\begin{scope}[shift={(#1,#2)}]
+\draw[#4,line width=.5pt](-13,0)--(13,0);
+\foreach \a/\h in {-12/9,0/7,12/5}{
+\draw[draw=#4,fill=#3!62,rounded corners=.75pt](\a-3,-\h)rectangle(\a+3,\h);}
+\end{scope}}
+\newcommand{\minihead}[3]{\begin{scope}[shift={(#1,#2)}]
+\foreach \i in {-1,0,1}{\foreach \j in {-1,0,1}{\draw[muted,line width=.38pt](-6,\i*6)--(6,\j*5);}}
+\foreach \i in {-1,0,1}{\draw[fill=#3!75](-6,\i*6)circle(2pt);\draw[fill=mix!60](6,\i*5)circle(2pt);}
+\end{scope}}
+

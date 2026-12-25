@@ -1,0 +1,12 @@
+{
+  "dataset": "MVSA-Multiple",
+  "samples_compared": 240,
+  "encoder": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+  "fixed_length_seconds": 24.547409296035767,
+  "dynamic_padding_seconds": 10.0203697681427,
+  "maximum_absolute_feature_difference": 0.0000152587890625,
+  "mean_absolute_feature_difference": 0.00000013401656,
+  "allclose_atol_0.0001_rtol_0.00001": true,
+  "saved_fixed_vs_recomputed_fixed_maximum_difference": 0.0,
+  "note": "Dynamic padding changes only batch matrix shapes. Attention masks and mean pooling are unchanged. This check was completed before Multiple model training."
+}

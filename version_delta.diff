@@ -1,0 +1,28 @@
+--- frozen (verified reconstruction)
++++ release
+@@ -96,5 +96,5 @@
+         return q/q.sum(1,keepdim=True)
+ 
+-    def forward(self,xt,xv,mt=None,mv=None,train=False):
++    def forward(self,xt,xv,mt=None,mv=None,train=False,deploy=False):
+         B=xt.shape[0]
+         if mt is None: mt=torch.ones(B,device=xt.device)
+@@ -132,4 +132,6 @@
+             pd=torch.softmax(self.concat(torch.cat([rt,rv],1)),1)
+             if self.kind in ['mtl','acmf']:
++                if deploy and self.kind=='mtl':
++                    return {'p':pd}
+                 return {'p':pd,'pt':torch.softmax(self.ht(rt),1),'pi':torch.softmax(self.hv(rv),1)}
+             pt,et,ut=self.dirichlet(self.ht(rt),self.prior_t)
+@@ -261,9 +263,9 @@
+ 
+ 
+-def predict(model,xt,xv,mt=None,mv=None):
++def predict(model,xt,xv,mt=None,mv=None,deploy=True):
+     with torch.no_grad():
+         out=model(torch.tensor(xt,dtype=torch.float32),torch.tensor(xv,dtype=torch.float32),
+                   None if mt is None else torch.tensor(mt,dtype=torch.float32),
+-                  None if mv is None else torch.tensor(mv,dtype=torch.float32))
++                  None if mv is None else torch.tensor(mv,dtype=torch.float32),deploy=deploy)
+     return {k:(v.numpy() if torch.is_tensor(v) else v) for k,v in out.items()}
+ 

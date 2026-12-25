@@ -1,0 +1,10 @@
+{
+  "role": "post_hoc_reviewer_requested",
+  "locked_outputs_modified": false,
+  "statistical_rows": 2,
+  "control_contrasts": 12,
+  "class_rows": 12,
+  "kappa_rows": 6,
+  "deployment_active_parameters": 58691,
+  "linear_macs_per_sample": 57536
+}

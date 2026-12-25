@@ -1,0 +1,19 @@
+\begin{table}[!hbp]
+\centering
+\footnotesize
+\caption{Post hoc sensitivity to PCA width on Single. Both views change dimension together.}
+\label{tab:projection}
+\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{MTLopt} & \multicolumn{3}{c}{PAD} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Text/image & Fold 2\,$\uparrow$ & Fold 3\,$\uparrow$ & Mean $\pm$ SD\,$\uparrow$ & Fold 2\,$\uparrow$ & Fold 3\,$\uparrow$ & Mean $\pm$ SD\,$\uparrow$ & $\Delta$ \\
+\midrule
+128/64 & 0.6413 & 0.5576 & 0.5995 $\pm$ 0.0592 & 0.6171 & 0.5664 & 0.5918 $\pm$ 0.0358 & $-0.0077$ \\
+256/128 & 0.5721 & 0.5749 & 0.5735 $\pm$ 0.0020 & 0.6118 & 0.5825 & 0.5972 $\pm$ 0.0207 & $+0.0237$ \\
+512/256 & 0.5855 & 0.5233 & 0.5544 $\pm$ 0.0440 & 0.5923 & 0.5466 & 0.5695 $\pm$ 0.0323 & $+0.0151$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\scriptsize Entries are test macro-F1 on two development folds. $\Delta$ is the mean difference (PAD minus MTLopt) before rounding. The 256/128 row uses the original results. $\uparrow$ Higher is better.\end{minipage}
+\end{table}

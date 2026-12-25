@@ -1,0 +1,8 @@
+{
+  "confirmation_started_utc": "2026-12-23T03:48:10.871861+00:00",
+  "command": "python3 run_experiments.py --dataset multiple --folds 1 2 3 4 5 6 7 8 9 10 --models text_lr image_lr text image early gated ds mtl mtlopt lcef pad --epochs 100 --tag multiple_full",
+  "feature_audit_sha256": "85075d4d3ae620b23dc045c09da195d23a930da94c9b074f72265f7dc674fc31",
+  "protocol_freeze_sha256": "500fc2be7f61115899d20495f307fd5ea63102ee517e42174358dbb34edd4577",
+  "initial_log_excerpt": "fold 1: train=13619 val=1703 test=1703 PCA text=0.959 image=0.793\n  text       epoch=  6 valF1=0.5755 test=0.4525 sec=6.1\n  image      epoch=  6 valF1=0.4691 test=0.4127 sec=4.9",
+  "note": "No model, hyperparameter, corruption, metric, or comparison changes are permitted after this point."
+}

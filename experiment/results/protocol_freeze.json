@@ -1,0 +1,64 @@
+{
+  "freeze_utc": "2026-12-22T09:24:28.129014+00:00",
+  "development_dataset": "MVSA-Single",
+  "confirmation_dataset": "MVSA-Multiple",
+  "confirmation_test_metrics_viewed": false,
+  "selected_configuration": {
+    "pad_aux_weight": 0.5,
+    "pad_distill_weight": 0.4,
+    "modality_dropout": 0.1,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "max_epochs": 100,
+    "early_stopping_patience": 15,
+    "seed_rule": "1000+fold",
+    "text_pca": 256,
+    "image_pca": 128,
+    "temperature_bounds": [
+      0.4,
+      4.0
+    ]
+  },
+  "robustness_conditions": [
+    "clean",
+    "missing_text_25",
+    "missing_text_50",
+    "missing_text_75",
+    "missing_text_100",
+    "missing_image_25",
+    "missing_image_50",
+    "missing_image_75",
+    "missing_image_100",
+    "noise_25",
+    "noise_50",
+    "noise_100"
+  ],
+  "statistics": {
+    "primary_metric": "macro_f1",
+    "fold_summary": "mean, sample standard deviation, t-based 95% CI",
+    "paired_test": "two-sided paired t-test and Wilcoxon signed-rank diagnostic",
+    "multiplicity": "Holm correction within each dataset family",
+    "risk_coverage": "pooled out-of-fold predictions, confidence ranking"
+  },
+  "file_sha256": {
+    "run_experiments.py": "b771c2e57f319873f0768fd55e3ce8ec22d3746bbaa6e71b8346e844d440ec48",
+    "prepare_features.py": "36e5916c0ea8ec5a17b629ea6c1a906aab8026428e621c5aada3da10c038f260",
+    "robustness_ablation.py": "f33a9d2d297b1674dda9315153e573332f9aa1cfcf0a7517b720f9fc023a6d85",
+    "results/hparam_folds23.json": "2ebbdb41545a332ca6b6ef70d0982ec723a0c0debff0a564b0af21a165d2c823",
+    "prepare_features_resumable.py": "07d91e66a229bd0a3e008c6cf219dbfc87ece79602e73f1d93c9f61e1661a004",
+    "download_sources.py": "9c410e9ac0f82e2dd4f85f51cdd1d5005016f200e16a15982dc53a18ce9adb77",
+    "analyze_results.py": "9e417f4a7d1aaba58e3015aa0e07c78696633392e8d0a0b199a6a33216e6a957",
+    "make_figures.py": "e28a66ceecedf64a50446cb4f9ac9ae38c3516aaf4b5da5a0c5571349d6d3767"
+  },
+  "source_hashes": {
+    "MVSA-Single": "743963706a9d5722180ccfd156a165245a526d5f18a58a419ae867d5c5b69fc4",
+    "MVSA-Multiple": "1775dacfb8d2a71de6ff2a41f6631033c37fb52565aa383ebccc0b0406dfea7e"
+  },
+  "portability_and_recovery_update_utc": "2026-12-23T03:33:52.761654+00:00",
+  "recovery_notes": "Added environment-configurable workspace roots, resumable chunk persistence, direct verified-ZIP reading, and dynamic-padding equivalence verification before Multiple model training; model and training semantics unchanged.",
+  "padding_equivalence_sha256": "53a0bb7a5a3ee5621e2bcdc5213e309555bbe696c6f96b67a5307180b41b34b7",
+  "fixed_padding_reproduction": "Multiple chunks 0 through 8 fixed; use --fixed-through-chunk 8 to reproduce recovery batching.",
+  "feature_integrity_recovery": "Final feature containers are uncompressed NumPy ZIP files, atomically renamed only after ID and finite-value validation; text rebuilt from all 71 verified chunks after a compressed-container read error."
+}

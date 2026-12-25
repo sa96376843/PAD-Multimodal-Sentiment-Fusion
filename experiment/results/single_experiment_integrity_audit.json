@@ -1,0 +1,11 @@
+{
+  "dataset": "Single",
+  "main_metric_rows": 240,
+  "main_prediction_rows": 54132,
+  "robust_metric_rows": 720,
+  "ablation_rows": 20,
+  "timing_rows": 60,
+  "clean_vs_main_max_metric_difference": 0.0,
+  "clean_vs_main_max_probability_difference": 1.4939998160823365e-07,
+  "status": "pass"
+}

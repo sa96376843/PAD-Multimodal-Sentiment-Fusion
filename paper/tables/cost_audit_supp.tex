@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Training and deployment cost audit. The active deployment graph has 58,691 parameters, 57,536 linear MACs and approximately 0.115 MFLOPs per sample.}
+\label{tab:cost-audit}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Data & Text teacher s\,$\downarrow$ & Image teacher s\,$\downarrow$ & Student s\,$\downarrow$ & PAD total s\,$\downarrow$ & MTLopt inf. ms\,$\downarrow$ & PAD inf. ms\,$\downarrow$ \\
+\midrule
+Single & 1.01 & 0.96 & 2.57 & 4.54 & 0.0026 & 0.0397 \\
+Multiple & 2.42 & 2.61 & 7.10 & 12.13 & 0.0011 & 0.0011 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\begin{minipage}{\linewidth}\scriptsize Training columns show means from the post hoc timing runs. Inference columns give the original milliseconds per sample, including auxiliary heads. The direct path in the caption excludes these heads. Both models use the same direct path.\end{minipage}
+\par\smallskip{\scriptsize $\downarrow$ Lower is better.\par}
+\end{table}

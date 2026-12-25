@@ -1,0 +1,45 @@
+[
+  {
+    "family": "clean_baselines",
+    "role": "original",
+    "per_dataset_size": 11,
+    "tests": "PAD versus every non-PAD clean baseline"
+  },
+  {
+    "family": "clean_corruptions",
+    "role": "original",
+    "per_dataset_size": 12,
+    "tests": "PAD versus MTLopt in clean and 11 corruption conditions"
+  },
+  {
+    "family": "original_ablations",
+    "role": "original",
+    "per_dataset_size": 3,
+    "tests": "PAD versus MTLopt, PAD-noAux, PAD-noDrop"
+  },
+  {
+    "family": "reviewer_privileged_controls",
+    "role": "post_hoc",
+    "per_dataset_size": 6,
+    "tests": [
+      "Full objective vs. direct",
+      "Hard auxiliary increment",
+      "Soft-only increment",
+      "Soft increment over hard",
+      "Informative vs. permuted soft",
+      "Informative vs. permuted privileged"
+    ]
+  },
+  {
+    "family": "reviewer_class_f1",
+    "role": "post_hoc",
+    "per_dataset_size": 3,
+    "tests": "PAD versus MTLopt for neutral, positive, negative F1"
+  },
+  {
+    "family": "reviewer_annotation_strata",
+    "role": "post_hoc",
+    "per_dataset_size": 2,
+    "tests": "PAD versus MTLopt in agreement and conflict strata"
+  }
+]

@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Post hoc privileged-information controls. Entries are mean $\pm$ SD macro-F1 over the same ten folds; the final column is the difference of fold means from Direct-only.}
+\label{tab:privileged-controls}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Data & Training signals & Macro-F1\,$\uparrow$ & $\Delta$ from Direct-only \\
+\midrule
+Single & Direct-only & 0.5777 $\pm$ 0.0373 & +0.0000 \\
+Single & PAD-noAux (soft only) & 0.5940 $\pm$ 0.0368 & +0.0162 \\
+Single & MTLopt (hard only) & 0.5966 $\pm$ 0.0285 & +0.0189 \\
+Single & Soft-permuted & 0.5885 $\pm$ 0.0347 & +0.0108 \\
+Single & All-privileged permuted & 0.5856 $\pm$ 0.0324 & +0.0078 \\
+Single & PAD (full) & 0.5998 $\pm$ 0.0293 & +0.0221 \\
+Multiple & Direct-only & 0.4612 $\pm$ 0.0757 & +0.0000 \\
+Multiple & PAD-noAux (soft only) & 0.4689 $\pm$ 0.0832 & +0.0077 \\
+Multiple & MTLopt (hard only) & 0.4756 $\pm$ 0.0726 & +0.0144 \\
+Multiple & Soft-permuted & 0.4761 $\pm$ 0.0831 & +0.0149 \\
+Multiple & All-privileged permuted & 0.4645 $\pm$ 0.0787 & +0.0032 \\
+Multiple & PAD (full) & 0.4724 $\pm$ 0.0829 & +0.0111 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\begin{minipage}{\textwidth}\scriptsize Direct-only has $\lambda=\gamma=0$; MTLopt uses true hard labels only; PAD-noAux uses true teacher soft targets only. Soft-permuted permutes each teacher's unimodal targets independently within train and validation partitions while retaining true student hard auxiliary labels. All-privileged permuted applies those permutations to both teachers and student auxiliary losses. Multimodal labels and test data are never permuted. \end{minipage}
+\par\smallskip{\scriptsize $\uparrow$ Higher is better.\par}
+\end{table}

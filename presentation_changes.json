@@ -1,0 +1,9 @@
+{
+  "frozen_sha256": "b771c2e57f319873f0768fd55e3ce8ec22d3746bbaa6e71b8346e844d440ec48",
+  "release_sha256": "55515aa10eeaef5b308a9d1537b8031ff85f805618369ea02801d0eb6460f82d",
+  "change": "Skip both auxiliary heads at inference after computing direct probabilities. The original timing records precede this deployment change.",
+  "plots": "plot.py and combined.py use archived observations. Empirical plots replace the original make_figures.py outputs for this revision.",
+  "original_plot_sha256": "0da60fae35eaaa20056e5f3d816824f5a9950dde2c2dda1f36221cab289fc7cd",
+  "combined_plot_sha256": "83b68fbe284f567a9342b335d391d989282d1544f9f6b45eb0d620c951ae506c",
+  "current_plot_sha256": "ab6c22c3d2de3d66506cb9fdf59ad82b7d1f35724369a07d33c1fb24c6f420ec"
+}

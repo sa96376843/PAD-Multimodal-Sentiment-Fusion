@@ -1,0 +1,36 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Full paired PAD comparisons: mean fold difference, t interval, unadjusted and Holm-adjusted paired t p-values, Wilcoxon diagnostic, and number of favorable folds.}
+\label{tab:pairwise-supp}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Dataset & Baseline & Difference & 95\% interval & $p_t$ & $p_{\mathrm{Holm}}$ & $p_W$ & Wins \\
+\midrule
+Single & Text LR & +0.0650 & [+0.0477, +0.0823] & 0.0000 & 0.0001 & 0.0020 & 10/10 \\
+Single & Image LR & +0.1235 & [+0.1015, +0.1455] & 0.0000 & 0.0000 & 0.0020 & 10/10 \\
+Single & Text NN & +0.0502 & [+0.0301, +0.0703] & 0.0003 & 0.0025 & 0.0039 & 9/10 \\
+Single & Image NN & +0.1076 & [+0.0849, +0.1302] & 0.0000 & 0.0000 & 0.0020 & 10/10 \\
+Single & Early & +0.0118 & [-0.0046, +0.0282] & 0.1390 & 0.5749 & 0.1602 & 7/10 \\
+Single & Late & +0.0157 & [-0.0047, +0.0360] & 0.1150 & 0.5749 & 0.1309 & 7/10 \\
+Single & Gated & +0.0317 & [+0.0030, +0.0605] & 0.0341 & 0.2044 & 0.0371 & 9/10 \\
+Single & D--S & +0.0099 & [-0.0046, +0.0244] & 0.1578 & 0.5749 & 0.2324 & 6/10 \\
+Single & MTL & +0.0088 & [-0.0153, +0.0330] & 0.4284 & 0.8568 & 0.4922 & 7/10 \\
+Single & MTLopt & +0.0032 & [-0.0180, +0.0244] & 0.7411 & 0.8568 & 0.5566 & 7/10 \\
+Single & LCEF & +0.0259 & [+0.0036, +0.0482] & 0.0274 & 0.1917 & 0.0488 & 7/10 \\
+Multiple & Text LR & +0.0386 & [+0.0007, +0.0765] & 0.0466 & 0.2798 & 0.0371 & 9/10 \\
+Multiple & Image LR & +0.1013 & [+0.0660, +0.1365] & 0.0001 & 0.0012 & 0.0039 & 9/10 \\
+Multiple & Text NN & +0.0274 & [+0.0126, +0.0422] & 0.0023 & 0.0233 & 0.0098 & 9/10 \\
+Multiple & Image NN & +0.0733 & [+0.0258, +0.1209] & 0.0068 & 0.0615 & 0.0195 & 9/10 \\
+Multiple & Early & +0.0058 & [-0.0114, +0.0229] & 0.4662 & 1.0000 & 0.4316 & 6/10 \\
+Multiple & Late & +0.0319 & [+0.0047, +0.0590] & 0.0262 & 0.1835 & 0.0371 & 7/10 \\
+Multiple & Gated & +0.0064 & [-0.0087, +0.0216] & 0.3633 & 1.0000 & 0.3223 & 7/10 \\
+Multiple & D--S & +0.0076 & [-0.0040, +0.0191] & 0.1716 & 0.8582 & 0.2754 & 7/10 \\
+Multiple & MTL & -0.0022 & [-0.0233, +0.0190] & 0.8215 & 1.0000 & 0.9219 & 7/10 \\
+Multiple & MTLopt & -0.0033 & [-0.0187, +0.0121] & 0.6412 & 1.0000 & 1.0000 & 7/10 \\
+Multiple & LCEF & +0.0194 & [+0.0051, +0.0337] & 0.0135 & 0.1077 & 0.0273 & 9/10 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\begin{minipage}{\textwidth}\scriptsize Single comparisons are exploratory. The Wilcoxon test is a sensitivity check. Entries of 0.0000 are rounded to four decimals.\end{minipage}
+\end{table}

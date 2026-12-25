@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Training signals and deployment requirements of the fusion approaches.}
+\label{tab:method-comparison}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.14\textwidth}>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}p{.20\textwidth}@{}}
+\toprule
+Paradigm & Privileged/training signal & Stages & Deployment & Decisive comparison in this study \\
+\midrule
+Knowledge distillation & Teacher predictions or intermediate representations & Usually two & Student & PAD uses modality-specific predictive distributions, but also existing unimodal hard annotations. \\
+Generalized distillation & Privileged information available only during training & Usually two & Student without privileged input & The privileged objects are annotation targets, rather than additional deployment features. \\
+Multitask auxiliary learning & Hard auxiliary targets and shared representations & One & Shared task network & MTLopt is exactly PAD without teacher soft targets and with the same student graph. \\
+Incomplete-modality distillation & Teacher structure, cross-sample relations, or reconstructed semantics & Often two & Student or reconstructed views & Corruption tests use the same trained student with a missing branch set to zero. \\
+PAD & Multimodal target, unimodal hard labels, and unimodal teacher distributions & Two & Direct student head only & Direct-only, MTLopt, PAD-noAux, and permutation controls separate hard, soft, and privileged-label information. \\
+\bottomrule
+\end{tabular}
+\end{table}

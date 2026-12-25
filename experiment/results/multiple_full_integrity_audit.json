@@ -1,0 +1,18 @@
+{
+  "metric_rows": 240,
+  "prediction_rows": 204300,
+  "models": 12,
+  "folds": 10,
+  "unique_ids_per_model": 17025,
+  "max_probability_sum_error": 1.3969838619232178e-07,
+  "all_labels_match_public_protocol": true,
+  "pad_mean": 0.47235124682264534,
+  "mtlopt_mean": 0.47563233307131714,
+  "paired_difference": -0.0032810862486718382,
+  "paired_95ci": [
+    -0.01867625539733338,
+    0.012114082899989706
+  ],
+  "unadjusted_paired_t_p": 0.6412283142963913,
+  "pad_wins": 7
+}

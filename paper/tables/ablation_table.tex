@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Controlled PAD ablations. All rows use the same projected features, folds, and calibration rule.}
+\label{tab:ablation}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Dataset & Objective & Macro-F1\,$\uparrow$ & Accuracy\,$\uparrow$ & NLL\,$\downarrow$ & ECE\,$\downarrow$ \\
+\midrule
+Single & MTLopt (no soft targets) & 0.597 & 0.703 & 0.707 & 0.052 \\
+Single & PAD-noAux & 0.594 & 0.701 & 0.707 & 0.050 \\
+Single & PAD-noDrop & 0.596 & 0.704 & 0.704 & 0.060 \\
+Single & PAD (full) & 0.600 & 0.704 & 0.693 & 0.052 \\
+Multiple & MTLopt (no soft targets) & 0.476 & 0.584 & 0.857 & 0.084 \\
+Multiple & PAD-noAux & 0.469 & 0.576 & 0.873 & 0.095 \\
+Multiple & PAD-noDrop & 0.477 & 0.586 & 0.853 & 0.081 \\
+Multiple & PAD (full) & 0.472 & 0.578 & 0.862 & 0.087 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\begin{minipage}{\textwidth}\scriptsize MTLopt is exactly PAD without teacher soft targets; PAD-noAux removes hard unimodal losses; PAD-noDrop removes modality dropout.\end{minipage}
+\par\smallskip{\scriptsize $\uparrow$ Higher is better. $\downarrow$ Lower is better.\par}
+\end{table}

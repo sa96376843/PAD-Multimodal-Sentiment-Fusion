@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Clean-input performance after validation-only temperature scaling. Macro-F1 is mean $\pm$ sample standard deviation over ten folds; other entries are fold means.}
+\label{tab:main-results}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{Single} & \multicolumn{4}{c}{Multiple} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Model & F1\,$\uparrow$ & Acc.\,$\uparrow$ & NLL\,$\downarrow$ & ECE\,$\downarrow$ & F1\,$\uparrow$ & Acc.\,$\uparrow$ & NLL\,$\downarrow$ & ECE\,$\downarrow$ \\
+\midrule
+Text LR & 0.535 $\pm$ 0.034 & 0.608 & 0.853 & 0.068 & 0.434 $\pm$ 0.070 & 0.496 & 0.998 & 0.113 \\
+Image LR & 0.476 $\pm$ 0.021 & 0.531 & 0.951 & 0.052 & 0.371 $\pm$ 0.043 & 0.443 & 1.049 & 0.062 \\
+Text NN & 0.550 $\pm$ 0.048 & 0.667 & 0.767 & 0.058 & 0.445 $\pm$ 0.082 & 0.550 & 0.920 & 0.109 \\
+Image NN & 0.492 $\pm$ 0.024 & 0.602 & 0.854 & 0.046 & 0.399 $\pm$ 0.029 & 0.576 & 0.897 & 0.057 \\
+Early & 0.588 $\pm$ 0.030 & 0.694 & 0.722 & 0.052 & 0.467 $\pm$ 0.084 & 0.572 & 0.902 & 0.108 \\
+Late & 0.584 $\pm$ 0.046 & 0.705 & 0.736 & 0.053 & 0.440 $\pm$ 0.061 & 0.594 & 0.864 & 0.074 \\
+Gated & 0.568 $\pm$ 0.037 & 0.689 & 0.734 & 0.056 & 0.466 $\pm$ 0.078 & 0.576 & 0.886 & 0.091 \\
+D--S & 0.590 $\pm$ 0.040 & 0.704 & 0.715 & 0.055 & 0.465 $\pm$ 0.084 & 0.564 & 0.889 & 0.106 \\
+MTL & 0.591 $\pm$ 0.031 & 0.702 & 0.706 & 0.052 & 0.475 $\pm$ 0.063 & 0.585 & 0.861 & 0.084 \\
+MTLopt & 0.597 $\pm$ 0.028 & 0.703 & 0.707 & 0.052 & 0.476 $\pm$ 0.073 & 0.584 & 0.857 & 0.084 \\
+LCEF & 0.574 $\pm$ 0.030 & 0.696 & 0.711 & 0.057 & 0.453 $\pm$ 0.068 & 0.604 & 0.857 & 0.081 \\
+PAD & 0.600 $\pm$ 0.029 & 0.704 & 0.693 & 0.052 & 0.472 $\pm$ 0.083 & 0.578 & 0.862 & 0.087 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\begin{minipage}{\textwidth}\scriptsize D--S denotes Dempster--Shafer fusion; MTLopt is the hard-annotation-only counterpart of PAD. Single is exploratory; Multiple was evaluated after protocol freezing.\end{minipage}
+\par\smallskip{\scriptsize $\uparrow$ Higher is better. $\downarrow$ Lower is better.\par}
+\end{table}

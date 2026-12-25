@@ -1,0 +1,44 @@
+{
+  "scope": "Presentation and reproducibility-only revisions after the locked numerical results were complete",
+  "numerical_semantics_changed": false,
+  "model_hyperparameters_changed": false,
+  "corruptions_changed": false,
+  "metrics_changed": false,
+  "comparison_family_changed": false,
+  "all_analysis_csv_sha256_unchanged": true,
+  "changes": [
+    {
+      "file": "analyze_results.py",
+      "change": "Shortened supplementary teacher-table headers to remove column overflow; all cell values and statistics are unchanged.",
+      "frozen_sha256": "9e417f4a7d1aaba58e3015aa0e07c78696633392e8d0a0b199a6a33216e6a957",
+      "presentation_sha256": "75d11ff995064a81bcf477b534cb825d33fee124220ceeb909d1e7aedf27b661"
+    },
+    {
+      "file": "make_figures.py",
+      "change": "Replaced internal baseline keys with publication labels in the paired-effect figure; coordinates, intervals, colors, and data are unchanged.",
+      "frozen_sha256": "e28a66ceecedf64a50446cb4f9ac9ae38c3516aaf4b5da5a0c5571349d6d3767",
+      "presentation_sha256": "0da60fae35eaaa20056e5f3d816824f5a9950dde2c2dda1f36221cab289fc7cd"
+    },
+    {
+      "file": "paper/supplement.tex",
+      "change": "Top-aligned supplementary float-only pages with compact inter-float spacing."
+    },
+    {
+      "file": "experiment/prepare_features.py",
+      "change": "Pinned the exact previously audited Hugging Face revision 3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7 for reproducibility; model architecture, inputs, and feature semantics are unchanged. Features were not recomputed.",
+      "frozen_sha256": "36e5916c0ea8ec5a17b629ea6c1a906aab8026428e621c5aada3da10c038f260",
+      "release_sha256": "93be95ad5f6cda09c52ba26058ec7dfe11f91f2a2621b0e9c49927e78a0af1f0"
+    },
+    {
+      "file": "experiment/prepare_features_resumable.py",
+      "change": "Pinned the same previously used text-encoder revision for reproducibility; fixed/dynamic padding behavior and feature semantics are unchanged. Features were not recomputed.",
+      "frozen_sha256": "07d91e66a229bd0a3e008c6cf219dbfc87ece79602e73f1d93c9f61e1661a004",
+      "release_sha256": "23d81bc907d8697a448c75bb475069ff3a34894f5988562d30cee22e49e88ee1"
+    },
+    {
+      "file": "README.md",
+      "change": "Corrected dependency, protocol, and direct-from-ZIP feature-extraction commands; no numerical content changed."
+    }
+  ],
+  "verification": "Every analysis CSV had an identical SHA-256 before and after the two script revisions. The original pre-Multiple freeze manifest is preserved unchanged; the new presentation hashes are recorded here rather than silently rewriting that manifest."
+}

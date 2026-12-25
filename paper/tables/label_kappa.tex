@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Annotation agreement beyond raw concordance.}
+\label{tab:label-kappa}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Dataset & Annotation pair & Raw agreement & Cohen's $\kappa$ \\
+\midrule
+Single & Text vs. image & 0.5746 & 0.3569 \\
+Single & Text vs. combined & 0.6783 & 0.5236 \\
+Single & Image vs. combined & 0.8963 & 0.8217 \\
+Multiple & Text vs. image & 0.7400 & 0.5164 \\
+Multiple & Text vs. combined & 0.8588 & 0.7320 \\
+Multiple & Image vs. combined & 0.8812 & 0.7738 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\begin{minipage}{\columnwidth}\scriptsize Kappa corrects nominal agreement for the observed marginal label distributions; it does not make the combined label independent of its deterministic inputs.\end{minipage}
+\end{table}

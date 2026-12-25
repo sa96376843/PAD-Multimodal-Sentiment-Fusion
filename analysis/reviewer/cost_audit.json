@@ -1,0 +1,17 @@
+{
+  "deployment_active_parameters": 58691,
+  "training_active_parameters": 59081,
+  "linear_macs_per_sample": 57536,
+  "linear_flops_per_sample_multiply_add_2": 115072,
+  "scope": "active student branches and direct head; linear layers only; excludes LayerNorm, GELU, dropout, temperature scaling and frozen encoders",
+  "single_teacher_text_seconds_mean": 1.0077688180999758,
+  "single_teacher_image_seconds_mean": 0.9584307467000144,
+  "single_student_seconds_mean": 2.5735966493999967,
+  "single_pad_inference_ms": 0.039650157751590795,
+  "single_mtlopt_inference_ms": 0.0025689380850023296,
+  "multiple_teacher_text_seconds_mean": 2.4169622858000137,
+  "multiple_teacher_image_seconds_mean": 2.6074280383000086,
+  "multiple_student_seconds_mean": 7.103836438400071,
+  "multiple_pad_inference_ms": 0.00109653621822648,
+  "multiple_mtlopt_inference_ms": 0.00111251611946611
+}

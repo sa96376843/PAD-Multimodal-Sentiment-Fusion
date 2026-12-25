@@ -1,0 +1,13 @@
+dataset,model,class,recall
+Single,mtlopt,Neutral,0.3617021276595745
+Single,mtlopt,Positive,0.7994781960491987
+Single,mtlopt,Negative,0.6318114874815906
+Single,pad,Neutral,0.38085106382978723
+Single,pad,Positive,0.795378307864331
+Single,pad,Negative,0.6362297496318114
+Multiple,mtlopt,Neutral,0.3105716878402904
+Multiple,mtlopt,Positive,0.7039229545856158
+Multiple,mtlopt,Negative,0.4657428791377983
+Multiple,pad,Neutral,0.32146098003629764
+Multiple,pad,Positive,0.6925251811274077
+Multiple,pad,Negative,0.45111624326404925

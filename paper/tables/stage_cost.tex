@@ -1,0 +1,20 @@
+\begin{table}[!hbp]
+\centering
+\footnotesize
+\caption{PAD checkpoints and training time by stage across ten folds.}
+\label{tab:stage-cost}
+\setlength{\tabcolsep}{4.3pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ &  & \multicolumn{3}{c}{Single} & \multicolumn{3}{c}{Multiple} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Stage & Target & Epoch & Val. F1\,$\uparrow$ & Time (s)\,$\downarrow$ & Epoch & Val. F1\,$\uparrow$ & Time (s)\,$\downarrow$ \\
+\midrule
+Text teacher & Text & 11 [6--24] & 0.7182 & 1.01 & 2 [2--7] & 0.5850 & 2.42 \\
+Image teacher & Image & 12.5 [5--23] & 0.5770 & 0.96 & 5 [3--12] & 0.4875 & 2.61 \\
+Fusion student & Post & 9.5 [5--19] & 0.6565 & 2.57 & 5 [2--11] & 0.5835 & 7.10 \\
+\addlinespace[2pt]Total training & --- & --- & --- & 4.54 & --- & --- & 12.13 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\scriptsize Epoch is the median selected epoch [range]. Validation macro-F1 is averaged within each target. Time is the mean per fold in separate timing runs on two CPU threads, excluding feature extraction. $\uparrow$ Higher is better. $\downarrow$ Lower is better.\end{minipage}
+\end{table}

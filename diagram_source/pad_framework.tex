@@ -1,0 +1,113 @@
+\input{common}
+\begin{document}
+\begin{tikzpicture}[axisfig]
+\path[use as bounding box] (0,0) rectangle (518,268);
+\heading{2}{7}{a}{Student inference}
+\draw[arr] (285,7)--(302,7);
+\node[anchor=west,font=\sm] at (306,7){Inference};
+\draw[aux] (362,7)--(379,7);
+\node[anchor=west,font=\sm] at (383,7){Training only};
+\fill[txt!7] (0,18) rectangle (278,63);
+\fill[img!12] (0,67) rectangle (278,112);
+\fill[mix!12] (308,18) rectangle (518,112);
+\bubble{20}{35}\landscapeicon{20}{84}
+\foreach \y/\m/\col/\edge/\name/\raw/\proj in {35/t/txt/tc/Twitter-RoBERTa/1536/256,84/v/img/ic/ResNet-18/512/128}{
+\draw[arr,\edge] (34,\y)--(52,\y);
+\net{70}{\y}{\col}{\edge}
+\node[font=\sm] at (70,\y+17){\name};
+\draw[arr,\edge] (88,\y)--(111,\y);
+\barvec{118}{\y}{23}{\col}{\edge}
+\node at (118,\y+17){$z^\m$};
+\node[font=\sm] at (99,\y-7){\raw};
+\draw[arr,\edge] (125,\y)--(141,\y);
+\draw[draw=\edge,fill=\col!24] (144,\y-10)--(163,\y-6)--(163,\y+6)--(144,\y+10)--cycle;
+\foreach \k in {-1,0,1}{\draw[\edge,line width=.46pt] (144,\y+\k*5)--(163,\y+\k*3);}
+\node[font=\sm] at (155,\y+17){Scale + PCA};
+\draw[arr,\edge] (166,\y)--(185,\y);
+\node[font=\sm] at (175,\y-7){\proj};
+\barvec{192}{\y}{17}{\col}{\edge}
+\node at (192,\y+17){$\tilde z^\m$};
+\draw[arr,\edge] (199,\y)--(211,\y);
+\net{229}{\y}{\col}{\edge}
+\node[font=\sm] at (229,\y+17){Branch $b_\m$};
+\draw[arr,\edge](247,\y)--(260,\y);
+\barvec{267}{\y}{14}{\col}{\edge}
+\node at (267,\y+17){$r_\m$};
+\node[font=\sm] at (254,\y-7){64};}
+\node at (20,52){Text $x^t$};\node at (20,101){Image $x^v$};
+\draw[arr,tc] (274,35)--(289,35)--(289,53)--(303,53);
+\draw[arr,ic] (274,84)--(289,84)--(289,67)--(303,67);
+\barvec{310}{53}{14}{txt}{tc}\barvec{310}{67}{14}{img}{ic}
+\node at (310,86){$[r_t;r_v]$};
+\node[font=\sm] at (310,99){Concat.};
+\draw[arr,mc](317,60)--(335,60);\node[font=\sm] at (326,53){128};
+\net{353}{60}{mix}{mc}
+\node at (353,86){$h_d$};
+\node[font=\sm] at (353,99){Direct head};
+\draw[arr,mc] (371,60)--(405,60);
+\node[font=\sm] at (388,52){softmax};
+\draw[fill=mix!58,draw=mc] (408,50.25) rectangle (416,69.75);
+
+\foreach \yy in {56.75,63.25}{\draw[mc] (408,\yy)--(416,\yy);}
+\node at (412,86){$p_d$};
+\node[font=\sm] at (412,99){Three classes};
+\draw[arr,mc](419,60)--(450,60);
+\node[font=\sm] at (435,49){Temp.\\$T$};
+\face{460}{60}{0}\face{483}{60}{1}\face{506}{60}{-1}
+\node at (483,86){$p^{(T)}$};
+\node[font=\sm] at (483,99){Calibrated output};
+\node[font=\sm,anchor=west] at (5,123){Frozen encoders};
+\node[font=\sm,anchor=west] at (87,123){Fit scaling and PCA on training data.};
+\node[font=\sm,anchor=west] at (238,123){Set the representation of a missing view to zero.};
+\draw[guide] (0,134)--(518,134);
+\draw[guide] (194,142)--(194,261);
+\heading{2}{146}{b}{Stage 1 \enspace Independent teachers}
+\heading{203}{146}{c}{Stage 2 \enspace Student training}
+\foreach \y/\m/\col/\edge in {176/t/txt/tc,213/v/img/ic}{
+\barvec{14}{\y}{17}{\col}{\edge}
+\node at (14,\y+15){$\tilde z^\m$};
+\draw[aux](21,\y)--(40,\y);
+\net{58}{\y}{sun}{warm}
+\node at (58,\y+15){$f_\m$};
+\draw[aux](76,\y)--(114,\y);
+\node[font=\sm] at (95,\y-7){softmax};
+\draw[draw=\edge,fill=\col!28] (117,\y-7) rectangle (135,\y+7);
+\node at (126,\y){$q_\m$};
+\draw[aux] (138,\y)--(152,\y);
+\node at (169,\y){$\ell_{w_\m}$};
+\draw[aux] (169,\y-13)--(169,\y-6);
+\node at (169,\y-18){$y^\m$};}
+\node[font=\sm] at (94,242){Select each teacher on its own validation labels.};
+\node[font=\sm] at (94,254){Freeze both teachers to supply $q_t,q_v$ in \textbf{c}.};
+\foreach \y/\m/\p/\col/\edge in {173/t/t/txt/tc,208/v/i/img/ic}{
+\barvec{214}{\y}{14}{\col}{\edge}
+\node at (214,\y+13){$r_\m$};
+\draw[aux](221,\y)--(238,\y);
+\minihead{249}{\y}{\col}
+\node at (249,\y+13){$h_\m$};
+\draw[aux](260,\y)--(294,\y);
+\node[font=\sm] at (277,\y-7){softmax};
+\node at (302,\y){$p_\p$};
+\draw[aux](310,\y)--(321,\y);
+\filldraw[fill=sun!43,draw=sun!60!warm,rounded corners=2pt] (323,\y-10)rectangle(450,\y+10);
+\node at (386.5,\y){$\lambda\ell_{w_\m}(p_\p,y^\m)+\gamma\operatorname{KL}(q_\m\Vert p_\p)$};}
+\barvec{214}{239}{10}{txt}{tc}\barvec{214}{249}{10}{img}{ic}
+\node at (214,260){$[r_t;r_v]$};
+\draw[arr,mc](221,244)--(231,244);\net{249}{244}{mix}{mc}
+\node at (249,258){$h_d$};
+\draw[arr,mc](266,244)--(294,244);
+\node[font=\sm] at (280,237){softmax};
+\node at (302,244){$p_d$};\draw[aux](310,244)--(321,244);
+\filldraw[fill=mix!22,draw=mix!60!mc,rounded corners=2pt] (323,234)rectangle(450,254);
+\node at (386.5,244){$\ell_w(p_d,y)$};
+\draw[aux](452,173)--(466,173)--(466,198);
+\draw[aux](452,244)--(466,244)--(466,218);
+\draw[aux](452,208)--(456.5,208);
+\draw[fill=sun!75,draw=warm](466,208)circle(7pt);
+\node at (466,208){$+$};
+\draw[aux](475,208)--(487,208);
+\node at (502,208){$\mathcal L_{\text{\rmfamily\textsc{PAD}}}$};
+\end{tikzpicture}
+\end{document}
+
+

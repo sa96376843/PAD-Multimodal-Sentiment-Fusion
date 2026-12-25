@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Development hyperparameter audit using validation macro-F1 only (Single folds 2 and 3). The selected configuration was subsequently frozen before confirmation.}
+\label{tab:hparam-supp}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & $\lambda$ & $\gamma$ & Mean validation F1\,$\uparrow$ & SD \\
+\midrule
+MTL & 0.35 & 0.00 & 0.6742 & 0.0199 \\
+MTL & 0.50 & 0.00 & 0.6752 & 0.0226 \\
+MTL & 0.70 & 0.00 & 0.6706 & 0.0374 \\
+MTL & 1.00 & 0.00 & 0.6719 & 0.0406 \\
+PAD & 0.35 & 0.10 & 0.6743 & 0.0220 \\
+PAD & 0.50 & 0.10 & 0.6727 & 0.0251 \\
+PAD & 0.70 & 0.10 & 0.6651 & 0.0349 \\
+PAD & 0.50 & 0.20 & 0.6699 & 0.0327 \\
+PAD & 0.70 & 0.20 & 0.6738 & 0.0363 \\
+PAD & 1.00 & 0.20 & 0.6699 & 0.0343 \\
+PAD & 0.50 & 0.40 & 0.6788 & 0.0433 \\
+PAD & 0.70 & 0.40 & 0.6708 & 0.0310 \\
+PAD & 1.00 & 0.40 & 0.6717 & 0.0344 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\begin{minipage}{\columnwidth}\scriptsize Test columns present in the raw development log are intentionally excluded from this selection table. MTL has $\gamma=0$; PAD rows vary both auxiliary and distillation weights.\end{minipage}
+\par\smallskip{\scriptsize $\uparrow$ Higher is better.\par}
+\end{table}

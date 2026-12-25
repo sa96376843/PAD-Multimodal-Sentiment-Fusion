@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Paired PAD minus MTLopt class-F1 comparisons, with Holm correction over three classes within each dataset.}
+\label{tab:class-pairwise}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Data & Class & $\Delta$F1 & 95\% CI & $p_t$ & $p_{Holm}$ & Wins \\
+\midrule
+Single & Neutral & +0.0077 & [-0.0312, +0.0467] & 0.6638 & 1.0000 & 7/10 \\
+Single & Positive & +0.0006 & [-0.0092, +0.0105] & 0.8850 & 1.0000 & 7/10 \\
+Single & Negative & +0.0012 & [-0.0202, +0.0226] & 0.9023 & 1.0000 & 6/10 \\
+Multiple & Neutral & +0.0069 & [-0.0060, +0.0197] & 0.2563 & 0.7688 & 8/10 \\
+Multiple & Positive & -0.0060 & [-0.0302, +0.0181] & 0.5855 & 0.8155 & 7/10 \\
+Multiple & Negative & -0.0107 & [-0.0386, +0.0172] & 0.4078 & 0.8155 & 6/10 \\
+\bottomrule
+\end{tabular}
+\end{table}

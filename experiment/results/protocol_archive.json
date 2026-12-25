@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/cleopatra-itn/fair_multimodal_sentiment",
+  "archive_sha256": "110dd5d36588c09a94dbb91724fde06eaee1fb6434fe3428de1944563f258e03",
+  "fixed_folds": 10,
+  "valid_single": 4511,
+  "valid_multiple": 17025
+}

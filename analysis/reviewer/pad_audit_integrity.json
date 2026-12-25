@@ -1,0 +1,14 @@
+{
+  "Single": {
+    "max_metric_abs_difference": 0.0,
+    "max_probability_abs_difference": 2.9775238052920372e-08,
+    "passed": true,
+    "locked_results_replaced": false
+  },
+  "Multiple": {
+    "max_metric_abs_difference": 0.0,
+    "max_probability_abs_difference": 2.980194091506405e-08,
+    "passed": true,
+    "locked_results_replaced": false
+  }
+}

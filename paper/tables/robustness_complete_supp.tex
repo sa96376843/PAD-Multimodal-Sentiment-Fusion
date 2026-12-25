@@ -1,0 +1,52 @@
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Complete all-baseline degradation results on Single: mean macro-F1 [95\% $t$ interval] over ten folds.}
+\label{tab:complete-robust-single}
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Condition & Early\,$\uparrow$ & Gated\,$\uparrow$ & D--S\,$\uparrow$ & MTLopt\,$\uparrow$ & LCEF\,$\uparrow$ & PAD\,$\uparrow$ \\
+\midrule
+clean & \shortstack{0.588\\[0pt][0.567, 0.609]} & \shortstack{0.568\\[0pt][0.541, 0.595]} & \shortstack{0.590\\[0pt][0.561, 0.619]} & \shortstack{0.597\\[0pt][0.576, 0.617]} & \shortstack{0.574\\[0pt][0.552, 0.595]} & \shortstack{0.600\\[0pt][0.579, 0.621]} \\[2pt]
+missing text 25 & \shortstack{0.570\\[0pt][0.551, 0.590]} & \shortstack{0.547\\[0pt][0.525, 0.569]} & \shortstack{0.563\\[0pt][0.536, 0.591]} & \shortstack{0.568\\[0pt][0.553, 0.583]} & \shortstack{0.551\\[0pt][0.531, 0.571]} & \shortstack{0.573\\[0pt][0.552, 0.593]} \\[2pt]
+missing text 50 & \shortstack{0.546\\[0pt][0.524, 0.567]} & \shortstack{0.521\\[0pt][0.503, 0.540]} & \shortstack{0.536\\[0pt][0.510, 0.563]} & \shortstack{0.539\\[0pt][0.516, 0.563]} & \shortstack{0.524\\[0pt][0.503, 0.544]} & \shortstack{0.545\\[0pt][0.526, 0.564]} \\[2pt]
+missing text 75 & \shortstack{0.513\\[0pt][0.488, 0.539]} & \shortstack{0.493\\[0pt][0.474, 0.511]} & \shortstack{0.508\\[0pt][0.482, 0.534]} & \shortstack{0.511\\[0pt][0.489, 0.532]} & \shortstack{0.492\\[0pt][0.474, 0.511]} & \shortstack{0.517\\[0pt][0.503, 0.531]} \\[2pt]
+missing text 100 & \shortstack{0.490\\[0pt][0.464, 0.515]} & \shortstack{0.472\\[0pt][0.450, 0.493]} & \shortstack{0.482\\[0pt][0.455, 0.509]} & \shortstack{0.484\\[0pt][0.461, 0.507]} & \shortstack{0.465\\[0pt][0.445, 0.486]} & \shortstack{0.491\\[0pt][0.475, 0.506]} \\[2pt]
+missing image 25 & \shortstack{0.579\\[0pt][0.552, 0.607]} & \shortstack{0.560\\[0pt][0.533, 0.586]} & \shortstack{0.578\\[0pt][0.547, 0.609]} & \shortstack{0.578\\[0pt][0.559, 0.597]} & \shortstack{0.553\\[0pt][0.531, 0.575]} & \shortstack{0.580\\[0pt][0.553, 0.608]} \\[2pt]
+missing image 50 & \shortstack{0.568\\[0pt][0.542, 0.593]} & \shortstack{0.555\\[0pt][0.531, 0.580]} & \shortstack{0.567\\[0pt][0.537, 0.598]} & \shortstack{0.563\\[0pt][0.545, 0.581]} & \shortstack{0.537\\[0pt][0.509, 0.566]} & \shortstack{0.560\\[0pt][0.535, 0.585]} \\[2pt]
+missing image 75 & \shortstack{0.557\\[0pt][0.525, 0.590]} & \shortstack{0.551\\[0pt][0.526, 0.576]} & \shortstack{0.560\\[0pt][0.530, 0.591]} & \shortstack{0.549\\[0pt][0.532, 0.567]} & \shortstack{0.525\\[0pt][0.500, 0.549]} & \shortstack{0.548\\[0pt][0.522, 0.573]} \\[2pt]
+missing image 100 & \shortstack{0.547\\[0pt][0.516, 0.577]} & \shortstack{0.545\\[0pt][0.519, 0.570]} & \shortstack{0.552\\[0pt][0.522, 0.581]} & \shortstack{0.534\\[0pt][0.515, 0.552]} & \shortstack{0.514\\[0pt][0.489, 0.540]} & \shortstack{0.536\\[0pt][0.508, 0.565]} \\[2pt]
+noise 25 & \shortstack{0.579\\[0pt][0.560, 0.599]} & \shortstack{0.561\\[0pt][0.536, 0.587]} & \shortstack{0.581\\[0pt][0.556, 0.605]} & \shortstack{0.589\\[0pt][0.573, 0.605]} & \shortstack{0.559\\[0pt][0.530, 0.588]} & \shortstack{0.591\\[0pt][0.569, 0.612]} \\[2pt]
+noise 50 & \shortstack{0.563\\[0pt][0.539, 0.586]} & \shortstack{0.538\\[0pt][0.511, 0.565]} & \shortstack{0.562\\[0pt][0.537, 0.587]} & \shortstack{0.567\\[0pt][0.545, 0.590]} & \shortstack{0.536\\[0pt][0.504, 0.569]} & \shortstack{0.560\\[0pt][0.537, 0.584]} \\[2pt]
+noise 100 & \shortstack{0.513\\[0pt][0.496, 0.530]} & \shortstack{0.489\\[0pt][0.461, 0.518]} & \shortstack{0.511\\[0pt][0.487, 0.536]} & \shortstack{0.507\\[0pt][0.480, 0.535]} & \shortstack{0.481\\[0pt][0.449, 0.514]} & \shortstack{0.519\\[0pt][0.497, 0.540]} \\[2pt]
+\bottomrule
+\end{tabular}
+\par\smallskip{\scriptsize $\uparrow$ Higher is better.\par}
+\end{table}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Complete all-baseline degradation results on Multiple: mean macro-F1 [95\% $t$ interval] over ten folds.}
+\label{tab:complete-robust-multiple}
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Condition & Early\,$\uparrow$ & Gated\,$\uparrow$ & D--S\,$\uparrow$ & MTLopt\,$\uparrow$ & LCEF\,$\uparrow$ & PAD\,$\uparrow$ \\
+\midrule
+clean & \shortstack{0.467\\[0pt][0.407, 0.527]} & \shortstack{0.466\\[0pt][0.410, 0.522]} & \shortstack{0.465\\[0pt][0.405, 0.525]} & \shortstack{0.476\\[0pt][0.424, 0.528]} & \shortstack{0.453\\[0pt][0.405, 0.501]} & \shortstack{0.472\\[0pt][0.413, 0.532]} \\[2pt]
+missing text 25 & \shortstack{0.456\\[0pt][0.403, 0.509]} & \shortstack{0.455\\[0pt][0.408, 0.502]} & \shortstack{0.452\\[0pt][0.402, 0.501]} & \shortstack{0.460\\[0pt][0.413, 0.506]} & \shortstack{0.444\\[0pt][0.397, 0.491]} & \shortstack{0.457\\[0pt][0.404, 0.509]} \\[2pt]
+missing text 50 & \shortstack{0.444\\[0pt][0.400, 0.488]} & \shortstack{0.441\\[0pt][0.400, 0.482]} & \shortstack{0.436\\[0pt][0.398, 0.474]} & \shortstack{0.442\\[0pt][0.404, 0.480]} & \shortstack{0.425\\[0pt][0.381, 0.468]} & \shortstack{0.440\\[0pt][0.400, 0.480]} \\[2pt]
+missing text 75 & \shortstack{0.422\\[0pt][0.390, 0.455]} & \shortstack{0.424\\[0pt][0.394, 0.454]} & \shortstack{0.413\\[0pt][0.388, 0.437]} & \shortstack{0.420\\[0pt][0.392, 0.448]} & \shortstack{0.389\\[0pt][0.353, 0.425]} & \shortstack{0.420\\[0pt][0.390, 0.449]} \\[2pt]
+missing text 100 & \shortstack{0.398\\[0pt][0.378, 0.417]} & \shortstack{0.405\\[0pt][0.382, 0.429]} & \shortstack{0.382\\[0pt][0.360, 0.405]} & \shortstack{0.399\\[0pt][0.377, 0.421]} & \shortstack{0.341\\[0pt][0.312, 0.369]} & \shortstack{0.401\\[0pt][0.377, 0.426]} \\[2pt]
+missing image 25 & \shortstack{0.463\\[0pt][0.401, 0.525]} & \shortstack{0.463\\[0pt][0.406, 0.521]} & \shortstack{0.459\\[0pt][0.400, 0.518]} & \shortstack{0.472\\[0pt][0.417, 0.527]} & \shortstack{0.455\\[0pt][0.398, 0.511]} & \shortstack{0.471\\[0pt][0.411, 0.531]} \\[2pt]
+missing image 50 & \shortstack{0.459\\[0pt][0.398, 0.520]} & \shortstack{0.458\\[0pt][0.399, 0.518]} & \shortstack{0.455\\[0pt][0.398, 0.513]} & \shortstack{0.464\\[0pt][0.408, 0.520]} & \shortstack{0.449\\[0pt][0.386, 0.511]} & \shortstack{0.463\\[0pt][0.403, 0.523]} \\[2pt]
+missing image 75 & \shortstack{0.456\\[0pt][0.393, 0.519]} & \shortstack{0.453\\[0pt][0.393, 0.514]} & \shortstack{0.449\\[0pt][0.391, 0.507]} & \shortstack{0.456\\[0pt][0.400, 0.512]} & \shortstack{0.442\\[0pt][0.376, 0.509]} & \shortstack{0.456\\[0pt][0.395, 0.516]} \\[2pt]
+missing image 100 & \shortstack{0.451\\[0pt][0.387, 0.514]} & \shortstack{0.449\\[0pt][0.386, 0.512]} & \shortstack{0.441\\[0pt][0.384, 0.499]} & \shortstack{0.450\\[0pt][0.392, 0.507]} & \shortstack{0.428\\[0pt][0.358, 0.498]} & \shortstack{0.450\\[0pt][0.388, 0.512]} \\[2pt]
+noise 25 & \shortstack{0.462\\[0pt][0.403, 0.522]} & \shortstack{0.464\\[0pt][0.406, 0.522]} & \shortstack{0.459\\[0pt][0.398, 0.519]} & \shortstack{0.475\\[0pt][0.423, 0.528]} & \shortstack{0.451\\[0pt][0.405, 0.497]} & \shortstack{0.471\\[0pt][0.411, 0.531]} \\[2pt]
+noise 50 & \shortstack{0.453\\[0pt][0.397, 0.508]} & \shortstack{0.457\\[0pt][0.401, 0.512]} & \shortstack{0.448\\[0pt][0.391, 0.505]} & \shortstack{0.465\\[0pt][0.415, 0.514]} & \shortstack{0.439\\[0pt][0.398, 0.479]} & \shortstack{0.464\\[0pt][0.409, 0.519]} \\[2pt]
+noise 100 & \shortstack{0.430\\[0pt][0.384, 0.476]} & \shortstack{0.436\\[0pt][0.389, 0.483]} & \shortstack{0.429\\[0pt][0.385, 0.472]} & \shortstack{0.439\\[0pt][0.396, 0.481]} & \shortstack{0.419\\[0pt][0.385, 0.452]} & \shortstack{0.439\\[0pt][0.393, 0.484]} \\[2pt]
+\bottomrule
+\end{tabular}
+\par\smallskip{\scriptsize $\uparrow$ Higher is better.\par}
+\end{table}

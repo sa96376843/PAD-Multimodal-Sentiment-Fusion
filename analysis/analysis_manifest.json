@@ -1,0 +1,11 @@
+{
+  "datasets": {
+    "Single": "single_full",
+    "Multiple": "multiple_full"
+  },
+  "n_pairwise": 22,
+  "n_subgroup_rows": 4,
+  "n_risk_points": 728,
+  "n_simplex_points": 12,
+  "macro_count": 67
+}

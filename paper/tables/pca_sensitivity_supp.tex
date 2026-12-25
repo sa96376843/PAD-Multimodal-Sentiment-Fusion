@@ -1,0 +1,21 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Post hoc PCA-dimension sensitivity on exploratory Single folds 2 and 3 only; no dimension was selected using Multiple.}
+\label{tab:pca-sensitivity}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Text/image dims. & Model & Mean macro-F1 $\pm$ SD\,$\uparrow$ & Fold 2, fold 3\,$\uparrow$ \\
+\midrule
+128/64 & MTLopt & 0.5995 $\pm$ 0.0592 & 0.6413, 0.5576 \\
+128/64 & PAD & 0.5918 $\pm$ 0.0358 & 0.6171, 0.5664 \\
+256/128 & MTLopt & 0.5735 $\pm$ 0.0020 & 0.5721, 0.5749 \\
+256/128 & PAD & 0.5972 $\pm$ 0.0207 & 0.6118, 0.5825 \\
+512/256 & MTLopt & 0.5544 $\pm$ 0.0440 & 0.5855, 0.5233 \\
+512/256 & PAD & 0.5695 $\pm$ 0.0323 & 0.5923, 0.5466 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\begin{minipage}{\columnwidth}\scriptsize The 256/128 rows are locked reference outputs. Alternative dimensions are post hoc sensitivity runs and do not redefine the frozen model.\end{minipage}
+\par\smallskip{\scriptsize $\uparrow$ Higher is better.\par}
+\end{table}

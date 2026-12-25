@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Post hoc sensitivity analysis for PAD minus MTLopt macro-F1. The equivalence margin is $\pm0.02$; MDE is the planning effect with 80\% power at two-sided $\alpha=0.05$, conditional on the observed paired-fold SD.}
+\label{tab:statistical-sensitivity}
+\setlength{\tabcolsep}{2.4pt}\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Data & $\Delta$ & $d_z$ & 95\% $t$ CI & TOST $p$ & MDE$_t$ & 95\% NB CI & $p_{NB}$ & NB TOST $p$ & MDE$_{NB}$ \\
+\midrule
+Single & +0.0032 & +0.108 & [-0.0180, +0.0244] & 0.0532 & 0.0295 & [-0.0286, +0.0350] & 0.8254 & 0.1312 & 0.0443 \\
+Multiple & -0.0033 & -0.152 & [-0.0187, +0.0121] & 0.0182 & 0.0214 & [-0.0264, +0.0198] & 0.7552 & 0.0679 & 0.0322 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\begin{minipage}{\textwidth}\scriptsize NB is the Nadeau--Bengio corrected-resampling sensitivity analysis with nine degrees of freedom and the mean fold-specific test/train ratio. MDE is not observed post hoc power. Equivalence is supported only when the relevant TOST $p<0.05$; nonsignificant superiority and equivalence are distinct questions.\end{minipage}
+\end{table}

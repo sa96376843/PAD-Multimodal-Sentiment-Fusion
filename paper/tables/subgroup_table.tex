@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Pooled out-of-fold subgroup macro-F1 and class recall. Agreement is a post hoc stratum, not an inference input.}
+\label{tab:subgroups}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Dataset & Model & Overall\,$\uparrow$ & Agreement\,$\uparrow$ & Conflict\,$\uparrow$ & Neutral R\,$\uparrow$ & Positive R\,$\uparrow$ & Negative R\,$\uparrow$ \\
+\midrule
+Single & MTLopt & 0.599 & 0.681 & 0.424 & 0.362 & 0.799 & 0.632 \\
+Single & PAD & 0.604 & 0.693 & 0.420 & 0.381 & 0.795 & 0.636 \\
+Multiple & MTLopt & 0.477 & 0.492 & 0.383 & 0.311 & 0.704 & 0.466 \\
+Multiple & PAD & 0.474 & 0.486 & 0.382 & 0.321 & 0.693 & 0.451 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\scriptsize $\uparrow$ Higher is better.\par}
+\end{table}

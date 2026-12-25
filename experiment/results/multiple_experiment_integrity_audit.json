@@ -1,0 +1,17 @@
+{
+  "dataset": "Multiple",
+  "robust_metric_rows": 720,
+  "robust_prediction_rows": 1225800,
+  "ablation_rows": 20,
+  "timing_rows": 60,
+  "models": 6,
+  "conditions": 12,
+  "folds": 10,
+  "unique_ids_per_model_condition": 17025,
+  "all_ids_and_labels_match_main_protocol": true,
+  "clean_vs_main_max_metric_difference": 0.0,
+  "clean_vs_main_max_probability_difference": 1.6506143984962307e-07,
+  "final_metrics_byte_identical_to_complete_partial": true,
+  "recovery_note": "The process printed normal completion and wrote final predictions, ablations, and timings. The complete 720-row partial metrics file was validated and atomically copied to the missing final metrics path; no model was rerun and no value was imputed.",
+  "status": "pass"
+}

@@ -1,0 +1,125 @@
+\input{common}
+\input{evidence}
+\begin{document}
+\begin{tikzpicture}[axisfig]
+\path[use as bounding box] (0,0) rectangle (518,350);
+\heading{2}{8}{a}{Predict the sentiment of a post}
+\bubble{33}{33}\landscapeicon{102}{33}
+\node at (33,51){Text};\node at (102,51){Image};
+\node[font=\biglabel] at (67,33){+};
+\draw[arr] (121,33)--(184,33);
+\node[font=\sm] at (152,23){Available views};
+\barvec{195}{28}{10}{txt}{tc}\barvec{195}{38}{10}{img}{ic}
+\draw[arr] (202,33)--(215,33);\net{233}{33}{mix}{mc}
+\node at (221,51){Fuse evidence};
+\draw[arr] (253,33)--(334,33);
+\node[font=\sm] at (294,23){Class probabilities};
+\foreach \x/\s/\name in {365/0/Neutral,423/1/Positive,481/-1/Negative}{
+\face{\x}{33}{\s}\node at (\x,51){\name};}
+\draw[guide](0,61)--(518,61);
+\heading{2}{72}{b}{Challenges}
+\node[anchor=east,font=\sm,text=muted] at (515,72){Label counts on MVSA-Multiple (\totalpairs{} pairs)};
+\foreach \x in {129.5,259,388.5}{\draw[guide](\x,83)--(\x,156);\draw[guide](\x,182)--(\x,245);}
+\foreach \x/\title in {65/View disagreement,194/Prior test exposure,324/Missing or noisy inputs,453/Ambiguous attribution}{
+\node[font=\boldlab] at (\x,89){\title};}
+\node[font=\sm] at (65,104){\conflicts{} pairs (\confpct) disagree};
+\fill[txt!22](8,114)rectangle(61,131);
+\fill[img!40](65,114)rectangle(122,131);
+\node[font=\sm] at (34.5,122.5){Neutral text};
+\node[font=\sm] at (93.5,122.5){Positive image};
+\draw[muted,line width=.54pt] (36,133)--(36,137)--(93,137)--(93,133);
+\node[font=\sm] at (65,147){\examplecount{} such pairs};
+\node[font=\sm] at (194,104){MVSA-Single pilots};
+\draw[fill=sand!44,draw=ic] (149,114)rectangle(182,131);
+\node[font=\sm] at (165.5,122.5){Pilot};
+\draw[fill=sand!44,draw=ic] (207,114)rectangle(240,131);
+\node[font=\sm] at (223.5,122.5){Results};
+\draw[arr](185,122.5)--(204,122.5);
+\draw[arr,ic](224,133)--(224,138)--(165,138)--(165,133);
+\node[font=\sm] at (194,148){Results informed design};
+\node[font=\sm] at (324,104){A post loses its image};
+\bubble{283}{126}\landscapeicon{312}{126}
+\draw[arr](328,126)--(343,126);
+\bubble{360}{126}
+\node[font=\sm] at (324,147){Only neutral text remains};
+\node[font=\sm] at (453,104){Text and image labels};
+\foreach \y/\a/\b in {116/Neutral/Positive,130/Positive/Neutral,144/Positive/Positive}{
+\fill[txt!22] (393,\y-5.7) rectangle (426,\y+5.7);
+\fill[img!40] (428,\y-5.7) rectangle (461,\y+5.7);
+\node[font=\sm] at (409.5,\y){\a};
+\node[font=\sm] at (444.5,\y){\b};}
+\draw[muted] (464,116)--(468,116)--(468,144)--(464,144);
+\draw[arr](464,130)--(478,130);
+\node[font=\sm] at (497,130){Positive};
+\draw[guide](0,162)--(518,162);
+\heading{2}{173}{c}{PAD and its evaluation}
+\fill[mix!15](1,183) rectangle (128,245);
+\fill[mint!23](131,183) rectangle (258,245);
+\fill[mint!23](260,183) rectangle (387,245);
+\fill[mint!23](390,183) rectangle (517,245);
+\foreach \x/\title in {65/Train one student,194/Lock the protocol,324/Match input conditions,453/Test soft supervision}{
+\node[font=\boldlab] at (\x,192){\title};}
+\node[font=\sm] at (30,205){Hard labels};
+\node[font=\sm] at (30,217){Soft targets};
+\draw[aux](55,205)--(75,211);\draw[aux](55,217)--(75,211);
+\net{94}{211}{mix}{mc}
+\node[font=\sm] at (65,228){Predict with the direct head};
+\node[font=\sm] at (65,239){Then group by agreement};
+\node[font=\sm] at (151,210){Single};
+\draw[arr] (168,210)--(184,210);
+\draw[draw=mc,fill=mix!55,rounded corners=1pt] (188,208)rectangle(201,217);
+\draw[mc,line width=1pt](190.5,208)--(190.5,206)arc[start angle=180,end angle=0,radius=4pt]--(198.5,208);
+\draw[arr] (205,210)--(220,210);
+\node[font=\sm] at (238,210){Multiple};
+\node[font=\sm] at (194,234){Fix settings before Multiple};
+\foreach \x/\t/\i in {289/1/1,324/0/1,359/1/0}{
+\ifnum\t=1 \barvec{\x-5}{211}{15}{txt}{tc}
+\else\draw[muted,densely dotted](\x-9,203.5)rectangle(\x-1,218.5);\draw[muted](\x-9,218.5)--(\x-1,203.5);\fi
+\ifnum\i=1 \barvec{\x+5}{211}{15}{img}{ic}
+\else\draw[muted,densely dotted](\x+1,203.5)rectangle(\x+9,218.5);\draw[muted](\x+1,218.5)--(\x+9,203.5);\fi}
+\node[font=\sm] at (324,239){Shared masks and noise};
+\foreach \x/\name in {289/Both,324/No text,359/No image}{\node[font=\sm] at (\x,226){\name};}
+\node[font=\sm] at (417,211){Hard only};
+\node[font=\sm] at (483,211){Hard + soft};
+\draw[{Stealth[length=3pt]}-{Stealth[length=3pt]},mc] (439,211)--(458,211);
+\node[font=\sm] at (453,229){Permute teacher labels};
+\node[font=\sm] at (453,239){within splits (post hoc)};
+
+\draw[guide](0,251)--(518,251);
+\heading{2}{262}{d}{Results by challenge}
+\node[anchor=east,font=\sm,text=muted] at (516,262){Macro-F1 on MVSA-Multiple unless marked Single};
+\foreach \x in {129.5,259,388.5}{\draw[guide](\x,273)--(\x,349);}
+\foreach \x/\title in {65/PAD by label agreement,194/PAD minus MTLopt,324/PAD by input condition,453/PAD minus control}{
+\node[font=\boldlab] at (\x,278){\title};}
+% Scores use zero-based bars. Paired intervals share one zero-centered scale.
+\foreach \y/\name/\val/\n in {295/Agree/\pooledAgree/\countAgree,320/Conflict/\pooledConflict/\countConflict}{
+\node[anchor=west,font=\sm] at (7,\y){\name\ (\n)};
+\fill[mint!45] (7,\y+7) rectangle (92,\y+13);
+\fill[moss] (7,\y+7) rectangle ({7+170*\val},\y+13);
+\node[anchor=east,font=\sm] at (121,\y+10){\val};}
+\node[font=\sm,text=greenink] at (65,344){Lower F1 on conflicts};
+\foreach \x in {194,453}{
+\draw[muted,densely dashed,line width=.6pt] (\x,296)--(\x,305) (\x,317)--(\x,330);
+\draw[guide] (\x-48,330)--(\x+48,330);
+\foreach \dx in {-48,0,48}{
+\draw[muted,line width=.5pt] (\x+\dx,330)--(\x+\dx,333);}
+\node[font=\sm] at (\x-48,341){$-0.03$};
+\node[font=\sm] at (\x,341){0};
+\node[font=\sm] at (\x+48,341){$+0.03$};}
+\foreach \x/\y/\name/\k in {194/291/Single (exploratory)/testSingle,194/313/Multiple (locked)/testMultiple,453/291/Hard only/ctlHard,453/313/Soft-permuted/ctlShuffle}{
+\node[anchor=west,font=\sm] at (\x-56,\y){\name};
+\node[anchor=east,font=\sm] at (\x+56,\y){$\csname \k Value\endcsname$};
+\edef\lo{\csname \k Low\endcsname}
+\edef\hi{\csname \k High\endcsname}
+\edef\midval{\csname \k Mean\endcsname}
+\draw[muted,line width=.95pt] ({\x+1.6*\lo},\y+9)--({\x+1.6*\hi},\y+9);
+\foreach \z in {\lo,\hi}{\draw[muted] ({\x+1.6*\z},\y+7)--({\x+1.6*\z},\y+11);}
+\draw[draw=ink,fill=plum,line width=.55pt] ({\x+1.6*\midval},\y+9) circle (2.6pt);}
+\foreach \y/\name/\val/\sd in {293/Clean/\scoreClean/\sdClean,305/No text/\scoreNoText/\sdNoText,317/No image/\scoreNoImage/\sdNoImage,329/Noise/\scoreNoisy/\sdNoisy}{
+\node[anchor=west,font=\sm] at (264,\y){\name};
+\fill[mint!45] (301,\y-2.7) rectangle (329,\y+2.7);
+\fill[moss] (301,\y-2.7) rectangle ({301+56*\val},\y+2.7);
+\node[anchor=east,font=\sm] at (384,\y){$\val\pm\sd$};}
+\node[font=\sm,text=greenink] at (324,344){Largest drop without text};
+\end{tikzpicture}
+\end{document}

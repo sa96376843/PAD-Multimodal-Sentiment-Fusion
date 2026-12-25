@@ -1,0 +1,38 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Condition-wise PAD minus MTLopt macro-F1 with paired t intervals and Holm correction across the 12 corruption conditions within each dataset.}
+\label{tab:robust-pairwise-supp}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Dataset & Condition & Difference & 95\% interval & $p_t$ & $p_{\mathrm{Holm}}$ & Wins \\
+\midrule
+Single & clean & +0.0032 & [-0.0180, +0.0244] & 0.7411 & 1.0000 & 7/10 \\
+Single & missing text 25 & +0.0046 & [-0.0115, +0.0208] & 0.5319 & 1.0000 & 6/10 \\
+Single & missing text 50 & +0.0059 & [-0.0111, +0.0229] & 0.4493 & 1.0000 & 5/10 \\
+Single & missing text 75 & +0.0063 & [-0.0059, +0.0185] & 0.2733 & 1.0000 & 7/10 \\
+Single & missing text 100 & +0.0065 & [-0.0059, +0.0189] & 0.2667 & 1.0000 & 7/10 \\
+Single & missing image 25 & +0.0019 & [-0.0145, +0.0184] & 0.7971 & 1.0000 & 5/10 \\
+Single & missing image 50 & -0.0025 & [-0.0191, +0.0142] & 0.7449 & 1.0000 & 5/10 \\
+Single & missing image 75 & -0.0016 & [-0.0185, +0.0152] & 0.8314 & 1.0000 & 6/10 \\
+Single & missing image 100 & +0.0027 & [-0.0137, +0.0190] & 0.7209 & 1.0000 & 5/10 \\
+Single & noise 25 & +0.0013 & [-0.0158, +0.0185] & 0.8640 & 1.0000 & 7/10 \\
+Single & noise 50 & -0.0070 & [-0.0252, +0.0111] & 0.4042 & 1.0000 & 4/10 \\
+Single & noise 100 & +0.0113 & [-0.0080, +0.0307] & 0.2185 & 1.0000 & 8/10 \\
+Multiple & clean & -0.0033 & [-0.0187, +0.0121] & 0.6412 & 1.0000 & 7/10 \\
+Multiple & missing text 25 & -0.0030 & [-0.0156, +0.0096] & 0.6036 & 1.0000 & 7/10 \\
+Multiple & missing text 50 & -0.0018 & [-0.0109, +0.0073] & 0.6682 & 1.0000 & 5/10 \\
+Multiple & missing text 75 & -0.0006 & [-0.0088, +0.0075] & 0.8629 & 1.0000 & 4/10 \\
+Multiple & missing text 100 & +0.0022 & [-0.0060, +0.0104] & 0.5574 & 1.0000 & 5/10 \\
+Multiple & missing image 25 & -0.0009 & [-0.0126, +0.0108] & 0.8595 & 1.0000 & 7/10 \\
+Multiple & missing image 50 & -0.0007 & [-0.0120, +0.0105] & 0.8845 & 1.0000 & 7/10 \\
+Multiple & missing image 75 & -0.0000 & [-0.0096, +0.0096] & 0.9947 & 1.0000 & 6/10 \\
+Multiple & missing image 100 & +0.0002 & [-0.0098, +0.0101] & 0.9726 & 1.0000 & 7/10 \\
+Multiple & noise 25 & -0.0047 & [-0.0181, +0.0087] & 0.4497 & 1.0000 & 6/10 \\
+Multiple & noise 50 & -0.0006 & [-0.0121, +0.0108] & 0.9051 & 1.0000 & 5/10 \\
+Multiple & noise 100 & -0.0001 & [-0.0055, +0.0054] & 0.9715 & 1.0000 & 7/10 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\begin{minipage}{\textwidth}\scriptsize Every condition uses identical test masks or noise realizations across models. The clean condition repeats the main paired comparison.\end{minipage}
+\end{table}

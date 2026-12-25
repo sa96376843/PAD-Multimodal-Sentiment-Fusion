@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Mean test macro-F1 over ten folds for all six fusion models under the same input perturbations.}
+\label{tab:robustness}
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+ & \multicolumn{6}{c}{Single} & \multicolumn{6}{c}{Multiple} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+Condition & Early\,$\uparrow$ & Gated\,$\uparrow$ & D--S\,$\uparrow$ & LCEF\,$\uparrow$ & MTLopt\,$\uparrow$ & PAD\,$\uparrow$ & Early\,$\uparrow$ & Gated\,$\uparrow$ & D--S\,$\uparrow$ & LCEF\,$\uparrow$ & MTLopt\,$\uparrow$ & PAD\,$\uparrow$ \\
+\midrule
+Clean & 0.588 & 0.568 & 0.590 & 0.574 & 0.597 & 0.600 & 0.467 & 0.466 & 0.465 & 0.453 & 0.476 & 0.472 \\
+\addlinespace[3pt]Text 25\% & 0.570 & 0.547 & 0.563 & 0.551 & 0.568 & 0.573 & 0.456 & 0.455 & 0.452 & 0.444 & 0.460 & 0.457 \\
+Text 50\% & 0.546 & 0.521 & 0.536 & 0.524 & 0.539 & 0.545 & 0.444 & 0.441 & 0.436 & 0.425 & 0.442 & 0.440 \\
+Text 75\% & 0.513 & 0.493 & 0.508 & 0.492 & 0.511 & 0.517 & 0.422 & 0.424 & 0.413 & 0.389 & 0.420 & 0.420 \\
+Text 100\% & 0.490 & 0.472 & 0.482 & 0.465 & 0.484 & 0.491 & 0.398 & 0.405 & 0.382 & 0.341 & 0.399 & 0.401 \\
+\addlinespace[3pt]Image 25\% & 0.579 & 0.560 & 0.578 & 0.553 & 0.578 & 0.580 & 0.463 & 0.463 & 0.459 & 0.455 & 0.472 & 0.471 \\
+Image 50\% & 0.568 & 0.555 & 0.567 & 0.537 & 0.563 & 0.560 & 0.459 & 0.458 & 0.455 & 0.449 & 0.464 & 0.463 \\
+Image 75\% & 0.557 & 0.551 & 0.560 & 0.525 & 0.549 & 0.548 & 0.456 & 0.453 & 0.449 & 0.442 & 0.456 & 0.456 \\
+Image 100\% & 0.547 & 0.545 & 0.552 & 0.514 & 0.534 & 0.536 & 0.451 & 0.449 & 0.441 & 0.428 & 0.450 & 0.450 \\
+\addlinespace[3pt]Noise 0.25 & 0.579 & 0.561 & 0.581 & 0.559 & 0.589 & 0.591 & 0.462 & 0.464 & 0.459 & 0.451 & 0.475 & 0.471 \\
+Noise 0.50 & 0.563 & 0.538 & 0.562 & 0.536 & 0.567 & 0.560 & 0.453 & 0.457 & 0.448 & 0.439 & 0.465 & 0.464 \\
+Noise 1.00 & 0.513 & 0.489 & 0.511 & 0.481 & 0.507 & 0.519 & 0.430 & 0.436 & 0.429 & 0.419 & 0.439 & 0.439 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\scriptsize Text and image percentages are the probabilities of masking the indicated view. Noise is the Gaussian standard deviation in whitened PCA coordinates. Temperatures remain fixed at clean validation values. $\uparrow$ Higher is better.\end{minipage}
+\end{table}

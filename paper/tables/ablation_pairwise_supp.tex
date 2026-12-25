@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Paired clean-input comparisons of full PAD against each controlled ablation, with Holm correction within dataset.}
+\label{tab:ablation-pairwise-supp}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Dataset & Ablated variant & Difference & 95\% interval & $p_t$ & $p_{\mathrm{Holm}}$ & Wins \\
+\midrule
+Single & mtlopt & +0.0032 & [-0.0180, +0.0244] & 0.7411 & 1.0000 & 7/10 \\
+Single & pad noaux & +0.0058 & [-0.0125, +0.0242] & 0.4900 & 1.0000 & 6/10 \\
+Single & pad nodrop & +0.0036 & [-0.0119, +0.0192] & 0.6110 & 1.0000 & 6/10 \\
+Multiple & mtlopt & -0.0033 & [-0.0187, +0.0121] & 0.6412 & 1.0000 & 7/10 \\
+Multiple & pad noaux & +0.0034 & [-0.0064, +0.0133] & 0.4533 & 1.0000 & 7/10 \\
+Multiple & pad nodrop & -0.0044 & [-0.0181, +0.0093] & 0.4874 & 1.0000 & 6/10 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,24 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Calibration and selective error at three coverage levels. Each model uses a temperature fitted on its clean validation fold.}
+\label{tab:calibration}
+\setlength{\tabcolsep}{6.2pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{NLL} & \multicolumn{2}{c}{ECE} & \multicolumn{3}{c}{Selective error by coverage} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+Data & Model & Raw\,$\downarrow$ & Scaled\,$\downarrow$ & Raw\,$\downarrow$ & Scaled\,$\downarrow$ & 50\%\,$\downarrow$ & 80\%\,$\downarrow$ & 100\%\,$\downarrow$ \\
+\midrule
+Single & Early & 0.945 & 0.722 & 0.146 & 0.052 & 0.159 & 0.247 & 0.306 \\
+Single & D--S & 0.764 & 0.715 & 0.092 & 0.055 & 0.158 & 0.232 & 0.296 \\
+Single & MTLopt & 1.121 & 0.707 & 0.175 & 0.052 & 0.146 & 0.241 & 0.297 \\
+Single & PAD & 0.915 & 0.693 & 0.131 & 0.052 & 0.133 & 0.235 & 0.296 \\
+\addlinespace[3pt]Multiple & Early & 0.983 & 0.902 & 0.134 & 0.108 & 0.339 & 0.398 & 0.428 \\
+Multiple & D--S & 0.911 & 0.889 & 0.119 & 0.106 & 0.343 & 0.397 & 0.436 \\
+Multiple & MTLopt & 0.878 & 0.857 & 0.099 & 0.084 & 0.318 & 0.375 & 0.416 \\
+Multiple & PAD & 0.955 & 0.862 & 0.125 & 0.087 & 0.329 & 0.385 & 0.422 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\scriptsize NLL and 15-bin ECE are fold means. Selective error uses pooled predictions ranked by calibrated confidence. At 100\% coverage it is the error rate over all posts. $\downarrow$ Lower is better.\end{minipage}
+\end{table}

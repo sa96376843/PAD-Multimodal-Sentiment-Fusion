@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Validation macro-F1 $\uparrow$ on Single folds 2 and 3 by hard auxiliary weight $\lambda$ and distillation weight $\gamma$.}
+\label{tab:development}
+\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\lambda$ & $\gamma=0.00$ & $\gamma=0.10$ & $\gamma=0.20$ & $\gamma=0.40$ \\
+\midrule
+0.35 & 0.6742 $\pm$ 0.0199 & 0.6743 $\pm$ 0.0220 & --- & --- \\
+0.50 & \textbf{0.6752 $\pm$ 0.0226} & 0.6727 $\pm$ 0.0251 & 0.6699 $\pm$ 0.0327 & \textbf{0.6788 $\pm$ 0.0433} \\
+0.70 & 0.6706 $\pm$ 0.0374 & 0.6651 $\pm$ 0.0349 & 0.6738 $\pm$ 0.0363 & 0.6708 $\pm$ 0.0310 \\
+1.00 & 0.6719 $\pm$ 0.0406 & --- & 0.6699 $\pm$ 0.0343 & 0.6717 $\pm$ 0.0344 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\scriptsize Values are means $\pm$ sample SD. A dash marks an untested pair. Bold entries identify MTLopt and PAD. $\uparrow$ Higher is better.\end{minipage}
+\end{table}
