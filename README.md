@@ -34,11 +34,11 @@ Use a fresh copy to avoid overwriting archived outputs. Install the recorded env
 ~~~sh
 export MVSA_WORK="$PWD"
 python -m pip install -r reproducibility_requirements.txt fonttools
-python combined.py
+PYTHONHASHSEED=42 python thematic.py
 python plot.py
 ~~~
 
-The two plotting scripts read archived records. They produce Figure 3 and the supplementary figures under `paper/figures`. For Figures 1 and 2, run the evidence script above and compile `pad_contributions.tex` and `pad_framework.tex` with pdfLaTeX from [diagram_source](diagram_source). The older `make_figures.py` is retained for provenance. To regenerate the original statistical analyses in a separate copy, run `python analyze_results.py` followed by `PYTHONPATH=experiment python reviewer_analysis.py`. These scripts can replace formatted tables. Original timing measurements precede the inference change documented in [presentation_changes.json](presentation_changes.json).
+The two plotting scripts read archived records. They produce the seven thematic figures (Figures 3 to 9) and the supplementary figures under `paper/figures`. For Figures 1 and 2, run the evidence script above and compile `pad_contributions.tex` and `pad_framework.tex` with pdfLaTeX from [diagram_source](diagram_source). The earlier `combined.py` renders the original twelve-panel overview. The older `make_figures.py` is retained for provenance. To regenerate the original statistical analyses in a separate copy, run `python analyze_results.py` followed by `PYTHONPATH=experiment python reviewer_analysis.py`. These scripts can replace formatted tables. Original timing measurements precede the inference change documented in [presentation_changes.json](presentation_changes.json).
 
 ## Obtain the original datasets and train
 
